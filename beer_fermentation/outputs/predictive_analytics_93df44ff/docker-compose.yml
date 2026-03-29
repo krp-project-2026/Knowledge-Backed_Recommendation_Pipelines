@@ -1,0 +1,48 @@
+services:
+  fermentation_fmu:
+    container_name: fermentation_fmu
+    build:
+      context: .
+      dockerfile: fermentation_fmu.Dockerfile
+    networks:
+    - shared_network
+    volumes:
+    - ../workspace:/app/workspace
+    environment:
+      RABBIT_HOST: rabbitmq
+      RABBIT_PORT: '5672'
+      RABBIT_USERNAME: krp_user
+      RABBIT_PASSWORD: krp_password
+      RABBIT_VHOST: /
+      RABBIT_EXCHANGE_TYPE: topic
+      RABBIT_EXCHANGE_NAME: KRP_AMQP
+      SIZE: '1'
+      INTERVAL: '30'
+      TELEMETRY_FILE: telemetry_train.csv
+      RABBIT_WRITE_QUEUE: pt.predictor.in
+  fermentation_yield_predictor:
+    container_name: fermentation_yield_predictor
+    build:
+      context: .
+      dockerfile: fermentation_yield_predictor.Dockerfile
+    networks:
+    - shared_network
+    volumes:
+    - ../workspace:/app/workspace
+    environment:
+      RABBIT_HOST: rabbitmq
+      RABBIT_PORT: '5672'
+      RABBIT_USERNAME: krp_user
+      RABBIT_PASSWORD: krp_password
+      RABBIT_VHOST: /
+      RABBIT_EXCHANGE_TYPE: topic
+      RABBIT_EXCHANGE_NAME: KRP_AMQP
+      RABBIT_READ_QUEUE: pt.predictor.in
+      RABBIT_WRITE_QUEUE: pt.predictor.out
+      PREDICTOR_MODEL_FILE: fermentation_yield_predictor.joblib
+    depends_on:
+    - fermentation_fmu
+networks:
+  shared_network:
+    external: true
+    name: shared_krp_network

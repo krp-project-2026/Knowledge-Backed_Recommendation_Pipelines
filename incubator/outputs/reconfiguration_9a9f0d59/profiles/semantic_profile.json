@@ -1,0 +1,70 @@
+{
+  "id": "ReconfigurationService",
+  "description": "Service that coordinates anomaly detection, adaptive control, safety validation, and actuator command issuance",
+  "inferred_schemas": {
+    "IncubatorActuatorCommandOutputSchema": [
+      "latency",
+      "http_code",
+      "status",
+      "payload"
+    ],
+    "IncubatorAnomalyDetectorOutputSchema": [
+      "latency",
+      "score",
+      "anomaly",
+      "details"
+    ],
+    "IncubatorSafetyMonitorOutputSchema": [
+      "latency",
+      "override",
+      "violations",
+      "safety"
+    ],
+    "IncubatorTimeSeriesInputSchema": [
+      "time_t3",
+      "heater_on",
+      "t2",
+      "time_t2",
+      "average_temperature",
+      "t3",
+      "fan_on",
+      "time_t1",
+      "t1"
+    ]
+  },
+  "inferred_qualities": [
+    "HighFidelity",
+    "SoftRealTimeLatency",
+    "SafetyCompliant"
+  ],
+  "required_qualities": [
+    "HighFidelity",
+    "SoftRealTimeLatency",
+    "SafetyCompliant"
+  ],
+  "available_candidates": [
+    "IncubatorActuatorConnectorArtifact",
+    "IncubatorAdaptiveSetPointControllerArtifact",
+    "IncubatorAnomalyDetectorArtifact",
+    "IncubatorFMUArtifact",
+    "IncubatorSafetyMonitorArtifact",
+    "IncubatorReconfigurationWorkflowArtifact"
+  ],
+  "filtered_candidates": [
+    "IncubatorFMUArtifact",
+    "IncubatorAdaptiveSetPointControllerArtifact",
+    "IncubatorReconfigurationWorkflowArtifact",
+    "IncubatorSafetyMonitorArtifact"
+  ],
+  "required_fields": [
+    "t1",
+    "t2",
+    "t3",
+    "fan_on",
+    "heater_on",
+    "latency",
+    "violations",
+    "anomaly",
+    "safety"
+  ]
+}

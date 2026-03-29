@@ -1,0 +1,50 @@
+{
+  "id": "PredictiveAnalyticsService",
+  "description": "Service to predict next growth rate yield fermentation value based on yeast, ethanol, carbohydrate, and o2 timeseries data.",
+  "inferred_schemas": {
+    "FermentationTimeSeriesInputSchema": [
+      "timestamp",
+      "ethanol",
+      "yield",
+      "carbohydrate",
+      "o2",
+      "yeast"
+    ],
+    "FermentationPredictionOutputSchema": [
+      "timestamp",
+      "predicted"
+    ]
+  },
+  "inferred_qualities": [
+    "HighPrecision",
+    "HighFidelity",
+    "SoftRealTimeLatency"
+  ],
+  "required_qualities": [
+    "HighPrecision",
+    "HighFidelity",
+    "SoftRealTimeLatency"
+  ],
+  "available_candidates": [
+    "FermentationAnomalyDetectorArtifact",
+    "FermentationCompletionEstimatorArtifact",
+    "FermentationFMUArtifact",
+    "FermentationPhaseClassifierArtifact",
+    "FermentationSensorDriftDetectorArtifact",
+    "FermentationYieldPredictorArtifact"
+  ],
+  "filtered_candidates": [
+    "FermentationAnomalyDetectorArtifact",
+    "FermentationPhaseClassifierArtifact",
+    "FermentationYieldPredictorArtifact",
+    "FermentationFMUArtifact",
+    "FermentationSensorDriftDetectorArtifact"
+  ],
+  "required_fields": [
+    "yeast",
+    "ethanol",
+    "carbohydrate",
+    "o2",
+    "yield"
+  ]
+}

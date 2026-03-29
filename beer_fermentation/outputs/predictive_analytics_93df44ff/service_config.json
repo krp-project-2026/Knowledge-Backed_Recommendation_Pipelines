@@ -1,0 +1,26 @@
+{
+  "metrics": {
+    "precision": {
+      "target": 0.795,
+      "tolerance": [
+        0.78,
+        0.81
+      ],
+      "source": "learned_metadata"
+    },
+    "fidelity": {
+      "target": 0.85,
+      "tolerance": 0.05,
+      "source": "ontology_rule"
+    },
+    "latency": {
+      "target": 345.0,
+      "tolerance": [
+        90,
+        600
+      ],
+      "source": "learned_metadata"
+    }
+  },
+  "generated_at": "2026-03-29T16:45:13.717918+00:00"
+}

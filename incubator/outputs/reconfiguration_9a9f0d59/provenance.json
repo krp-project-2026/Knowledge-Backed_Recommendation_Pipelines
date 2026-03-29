@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    "incubator_reconfiguration_workflow",
+    "rabbitmq_orchestrator",
+    "incubator_fmu"
+  ],
+  "generated_at": "2026-03-29T16:41:47.490014+00:00",
+  "bundle_id": "reconfiguration_9a9f0d59"
+}

@@ -1,0 +1,48 @@
+services:
+  incubator_fmu:
+    container_name: incubator_fmu
+    build:
+      context: .
+      dockerfile: incubator_fmu.Dockerfile
+    networks:
+    - shared_network
+    volumes:
+    - ../workspace:/app/workspace
+    environment:
+      RABBIT_HOST: rabbitmq
+      RABBIT_PORT: '5672'
+      RABBIT_USERNAME: krp_user
+      RABBIT_PASSWORD: krp_password
+      RABBIT_VHOST: /
+      RABBIT_EXCHANGE_TYPE: topic
+      RABBIT_EXCHANGE_NAME: KRP_AMQP
+      SIZE: '1'
+      INTERVAL: '30'
+      TELEMETRY_FILE: telemetry_train.csv
+      RABBIT_WRITE_QUEUE: pt.reconfig.in
+  incubator_reconfiguration_workflow:
+    container_name: incubator_reconfiguration_workflow
+    build:
+      context: .
+      dockerfile: incubator_reconfiguration_workflow.Dockerfile
+    networks:
+    - shared_network
+    volumes:
+    - ../workspace:/app/workspace
+    environment:
+      RABBIT_HOST: rabbitmq
+      RABBIT_PORT: '5672'
+      RABBIT_USERNAME: krp_user
+      RABBIT_PASSWORD: krp_password
+      RABBIT_VHOST: /
+      RABBIT_EXCHANGE_TYPE: topic
+      RABBIT_EXCHANGE_NAME: KRP_AMQP
+      ACTUATOR_URL: http://localhost:5000/reconfigure
+      RABBIT_READ_QUEUE: pt.reconfig.in
+      RABBIT_WRITE_QUEUE: pt.reconfig.out
+    depends_on:
+    - incubator_fmu
+networks:
+  shared_network:
+    external: true
+    name: shared_krp_network

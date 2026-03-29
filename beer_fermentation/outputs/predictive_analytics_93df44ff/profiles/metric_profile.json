@@ -1,0 +1,34 @@
+{
+  "service_id": "PredictiveAnalyticsService",
+  "service_description": "Service to predict next growth rate yield fermentation value based on yeast, ethanol, carbohydrate, and o2 timeseries data.",
+  "metric_targets": {
+    "precision": {
+      "target": 0.795,
+      "tolerance": [
+        0.78,
+        0.81
+      ],
+      "source": "learned_metadata"
+    },
+    "fidelity": {
+      "target": 0.85,
+      "tolerance": 0.05,
+      "source": "ontology_rule"
+    },
+    "latency": {
+      "target": 345.0,
+      "tolerance": [
+        90,
+        600
+      ],
+      "source": "learned_metadata"
+    }
+  },
+  "tradeoffs": [
+    {
+      "tradeoff": "precision_vs_latency",
+      "rule": "precision may drop by +/- 0.5 if latency increases more than 2s",
+      "type": "soft_constraint"
+    }
+  ]
+}

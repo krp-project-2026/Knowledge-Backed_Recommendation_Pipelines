@@ -1,0 +1,432 @@
+description <http://lab.com/krp/dt#> as dt {
+    uses <http://www.w3.org/2001/XMLSchema#> as xsd
+    uses <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+    uses <http://lab.com/krp/sys#> as sys
+
+    instance HighPrecision : sys:Quality
+    instance MediumPrecision : sys:Quality
+    instance LowPrecision : sys:Quality
+    instance HighFidelity : sys:Quality
+    instance MediumFidelity : sys:Quality
+    instance LowFidelity : sys:Quality
+    instance HardRealTimeLatency : sys:Quality
+    instance SoftRealTimeLatency : sys:Quality
+    instance BatchLatency : sys:Quality
+    instance SafetyCompliant : sys:Quality
+
+    instance YeastField : sys:Field [ sys:field_name "yeast"^^xsd:string ]
+    instance EthanolField : sys:Field [ sys:field_name "ethanol"^^xsd:string ]
+    instance YieldField : sys:Field [ sys:field_name "yield"^^xsd:string ]
+    instance O2Field : sys:Field [ sys:field_name "o2"^^xsd:string ]
+    instance CarbohydrateField : sys:Field [ sys:field_name "carbohydrate"^^xsd:string ]
+
+    instance TimestampField : sys:Field [ sys:field_name "timestamp"^^xsd:string ]
+    instance StateField : sys:Field [ sys:field_name "state"^^xsd:string]
+    instance CurrentSamplingIntervalField : sys:Field [ sys:field_name "current_sampling_interval"^^xsd:string ]
+    instance NewSamplingIntervalField : sys:Field [ sys:field_name "new_sampling_interval"^^xsd:string ]
+    instance SeverityField : sys:Field [ sys:field_name "severity"^^xsd:string ]
+    instance SignalsField : sys:Field [ sys:field_name "signals"^^xsd:string ]
+    instance ExplanationField : sys:Field [ sys:field_name "explanation"^^xsd:string ]
+    instance DetailsField : sys:Field [ sys:field_name "details"^^xsd:string ]
+    instance AnomaliesField : sys:Field [ sys:field_name "anomalies"^^xsd:string ]
+    instance ReasonField : sys:Field [ sys:field_name "reason"^^xsd:string ]
+    instance LevelField : sys:Field [ sys:field_name "level"^^xsd:string ]
+    instance MessageField : sys:Field [ sys:field_name "message"^^xsd:string ]
+    instance DriftFlagsField : sys:Field [ sys:field_name "drift_flags"^^xsd:string ]
+    instance DriftScoreField : sys:Field [ sys:field_name "drift_score"^^xsd:string ]
+    instance PredictedField : sys:Field [ sys:field_name "predicted"^^xsd:string ]
+    instance RemainingTimeField : sys:Field [ sys:field_name "remaining_time"^^xsd:string ]
+    instance CompletionEstimationField : sys:Field [ sys:field_name "estimated_completion"^^xsd:string ]
+    instance FermentationPhaseField : sys:Field [ sys:field_name "fermentation_phase"^^xsd:string ]
+
+    instance FermentationTimeSeriesInputSchema : sys:Schema [
+        sys:hasField dt:TimestampField
+        sys:hasField dt:YeastField
+        sys:hasField dt:EthanolField
+        sys:hasField dt:CarbohydrateField
+        sys:hasField dt:O2Field
+        sys:hasField dt:YieldField
+    ]
+
+    instance FermentationPredictionOutputSchema : sys:Schema [
+        sys:hasField dt:TimestampField
+        sys:hasField dt:PredictedField
+    ]
+
+    instance FermentationSamplingControlInputSchema : sys:Schema [
+        sys:hasField dt:StateField
+        sys:hasField dt:CurrentSamplingIntervalField
+    ]
+
+    instance FermentationSamplingControlOutputSchema : sys:Schema [
+       sys:hasField dt:ReasonField
+       sys:hasField dt:NewSamplingIntervalField
+    ]
+
+    instance FermentationAnomalyDetectorOutputSchema : sys:Schema [
+       sys:hasField dt:TimestampField
+       sys:hasField dt:SeverityField
+       sys:hasField dt:SignalsField
+       sys:hasField dt:ExplanationField
+       sys:hasField dt:DetailsField
+    ]
+
+    instance FermentationSafetyMonitorOutputSchema : sys:Schema [
+       sys:hasField dt:TimestampField
+       sys:hasField dt:LevelField
+       sys:hasField dt:MessageField
+    ]
+
+    instance FermentationSensorHealthOutputSchema : sys:Schema [
+       sys:hasField dt:TimestampField
+       sys:hasField dt:DriftScoreField
+       sys:hasField dt:DriftFlagsField
+    ]
+
+    instance FermentationCompletionEstimateOutputSchema : sys:Schema [
+       sys:hasField dt:RemainingTimeField
+       sys:hasField dt:CompletionEstimationField
+    ]
+
+    instance FermentationPhaseOutputSchema : sys:Schema [
+       sys:hasField dt:TimestampField
+       sys:hasField dt:FermentationPhaseField
+    ]
+
+    instance PredictiveAnalyticsService : sys:Service [
+        sys:label "Predictive Analytics"^^xsd:string
+        sys:desc "Service to predict next growth rate yield fermentation value based on yeast, ethanol, carbohydrate, and o2 timeseries data."^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasSchema dt:FermentationPredictionOutputSchema
+        sys:hasQuality dt:HighPrecision
+        sys:hasQuality dt:HighFidelity
+        sys:hasQuality dt:SoftRealTimeLatency
+    ]
+
+    instance AnomalyDetectionService : sys:Service [
+        sys:label "Anomaly Detection"^^xsd:string
+        sys:desc "Service to detect anomalies in fermentation process using yeast, o2, ethanol, and carbohydrate data."^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasSchema dt:FermentationAnomalyDetectorOutputSchema
+        sys:hasQuality dt:HighPrecision
+        sys:hasQuality dt:BatchLatency
+    ]
+
+    instance SafetyMonitoringService : sys:Service [
+        sys:label "Safety Monitoring"^^xsd:string
+        sys:desc "Service to monitor safety parameters in the fermentation process using ethanol and yeast data."^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasSchema dt:FermentationSafetyMonitorOutputSchema
+        sys:hasQuality dt:HighPrecision
+        sys:hasQuality dt:HardRealTimeLatency
+    ]
+
+    instance ProcessOptimizationService : sys:Service [
+        sys:label "Process Optimization"^^xsd:string
+        sys:desc ""^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasQuality dt:BatchLatency
+        sys:hasQuality dt:BatchLatency
+    ]
+
+    instance VisualizationService : sys:Service [
+        sys:label "Visualization"^^xsd:string
+        sys:desc "Brewing fermentation trends visualizer"^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasQuality dt:BatchLatency
+        sys:hasQuality dt:HighFidelity
+    ]
+
+    instance FermentationFMUArtifact : sys:Artifact [
+        sys:id "fermentation_fmu"^^xsd:string
+        sys:label "Beer Fermentation Artifact"^^xsd:string
+        sys:desc "Python high-fidelity physics-based FMU for simulating beer fermentation dynamics (yeast, ethanol, carbohydrate, o2)"^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasQuality dt:BatchLatency
+        sys:hasQuality dt:HighFidelity
+        sys:suitableFor dt:PredictiveAnalyticsService
+        sys:suitableFor dt:AnomalyDetectionService
+        sys:suitableFor dt:SafetyMonitoringService
+        sys:suitableFor dt:ProcessOptimizationService
+        sys:suitableFor dt:VisualizationService
+    ]
+
+    instance FermentationYieldPredictorArtifact : sys:Artifact [
+        sys:id "fermentation_yield_predictor"^^xsd:string
+        sys:label "Specific Gravity Predictor"^^xsd:string
+        sys:desc "Machine learning model for predicting next step yield during beer fermentation based on telemetry trends time series data."^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasSchema dt:FermentationPredictionOutputSchema
+        sys:hasQuality dt:HighPrecision
+        sys:hasQuality dt:HighFidelity
+        sys:hasQuality dt:SoftRealTimeLatency
+        sys:suitableFor dt:AnomalyDetectionService
+        sys:suitableFor dt:PredictiveAnalyticsService
+        sys:suitableFor dt:ProcessOptimizationService
+    ]
+
+    instance FermentationAnomalyDetectorArtifact : sys:Artifact [
+        sys:id "fermentation_anomaly_detector"^^xsd:string
+        sys:label "Anomaly Detector"^^xsd:string
+        sys:desc "Anomaly detection over multivariate sensor streams for beer fermentation dynamics (yeast, ethanol, carbohydrate, o2)."^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasSchema dt:FermentationAnomalyDetectorOutputSchema
+        sys:hasQuality dt:HighPrecision
+        sys:hasQuality dt:MediumFidelity
+        sys:hasQuality dt:BatchLatency
+        sys:suitableFor dt:AnomalyDetectionService
+        sys:suitableFor dt:PredictiveAnalyticsService
+        sys:suitableFor dt:ProcessOptimizationService
+        sys:suitableFor dt:SafetyMonitoringService
+    ]
+
+    instance FermentationSafetyRuleCheckerArtifact : sys:Artifact [
+        sys:id "fermentation_safety_rule_checker"^^xsd:string
+        sys:label "Safety Rule Checker"^^xsd:string
+        sys:desc "Rule-based safety monitor implementing pressurization checks and threshold alarms for beer fermentation."^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasSchema dt:FermentationSafetyMonitorOutputSchema
+        sys:hasQuality dt:MediumPrecision
+        sys:hasQuality dt:MediumFidelity
+        sys:hasQuality dt:SoftRealTimeLatency
+        sys:suitableFor dt:ProcessOptimizationService
+        sys:suitableFor dt:SafetyMonitoringService
+    ]
+
+    instance FermentationCompletionEstimatorArtifact : sys:Artifact [
+        sys:id "fermentation_completion_estimator"^^xsd:string
+        sys:label "Fermentation Completion Estimator"^^xsd:string
+        sys:desc "Time-to-completion estimator based on yield decay, yeast stability, and historical batch patterns."^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasSchema dt:FermentationCompletionEstimateOutputSchema
+        sys:hasQuality dt:MediumFidelity
+        sys:hasQuality dt:BatchLatency
+        sys:suitableFor dt:PredictiveAnalyticsService
+        sys:suitableFor dt:ProcessOptimizationService
+        sys:suitableFor dt:SafetyMonitoringService
+        sys:suitableFor dt:VisualizationService
+    ]
+
+    instance FermentationPhaseClassifierArtifact : sys:Artifact [
+        sys:id "fermentation_phase_estimator"^^xsd:string
+        sys:label "Fermentation Phase Estimator"^^xsd:string
+        sys:desc "Estimator for determining the current phase of beer fermentation based on sensor data trends."^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasSchema dt:FermentationPhaseOutputSchema
+        sys:hasQuality dt:HighPrecision
+        sys:hasQuality dt:MediumFidelity
+        sys:hasQuality dt:SoftRealTimeLatency
+        sys:suitableFor dt:PredictiveAnalyticsService
+        sys:suitableFor dt:ProcessOptimizationService
+        sys:suitableFor dt:SafetyMonitoringService
+        sys:suitableFor dt:VisualizationService
+    ]
+
+    instance FermentationAdaptiveSamplingControllerArtifact : sys:Artifact [
+        sys:id "fermentation_adaptive_sampling_controller"^^xsd:string
+        sys:label "Fermentation Completion Estimator"^^xsd:string
+        sys:desc "Rule + heuristic-based controller that increases sampling during high-dynamics phases and reduces it during stable fermentation."^^xsd:string
+        sys:hasSchema dt:FermentationSamplingControlInputSchema
+        sys:hasSchema dt:FermentationSamplingControlOutputSchema
+        sys:hasQuality dt:HighFidelity
+        sys:hasQuality dt:SoftRealTimeLatency
+        sys:suitableFor dt:ProcessOptimizationService
+        sys:suitableFor dt:SafetyMonitoringService
+    ]
+
+    instance FermentationSensorDriftDetectorArtifact : sys:Artifact [
+        sys:id "fermentation_sensor_drift_detector"^^xsd:string
+        sys:label "Sensor Drift Detector"^^xsd:string
+        sys:desc "Statistical drift detection over long-term sensor trends to flag calibration issues."^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasSchema dt:FermentationSensorHealthOutputSchema
+        sys:hasQuality dt:HighFidelity
+        sys:hasQuality dt:BatchLatency
+        sys:suitableFor dt:AnomalyDetectionService
+        sys:suitableFor dt:ProcessOptimizationService
+        sys:suitableFor dt:PredictiveAnalyticsService
+    ]
+
+    instance FermentationVisualizerArtifact : sys:Artifact [
+        sys:id "fermentation_visualizer"^^xsd:string
+        sys:label "Fermentation Visualizer"^^xsd:string
+        sys:desc "Visualization tool for displaying fermentation sensor trends and analytics results."^^xsd:string
+        sys:hasSchema dt:FermentationTimeSeriesInputSchema
+        sys:hasQuality dt:HighFidelity
+        sys:hasQuality dt:BatchLatency
+        sys:suitableFor dt:VisualizationService
+    ]
+
+    // Incubator Experiment Declarations
+
+    instance HeaterOnField : sys:Field [ sys:field_name "heater_on"^^xsd:string ]
+    instance FanOnField : sys:Field [ sys:field_name "fan_on"^^xsd:string ]
+    instance TimeField : sys:Field [ sys:field_name "fan_on"^^xsd:string ]
+    instance TempTime1Field : sys:Field [ sys:field_name "time_t1"^^xsd:string ]
+    instance TempTime2Field : sys:Field [ sys:field_name "time_t2"^^xsd:string ]
+    instance TempTime3Field : sys:Field [ sys:field_name "time_t3"^^xsd:string ]
+    instance Temp1Field : sys:Field [ sys:field_name "t1"^^xsd:string ]
+    instance Temp2Field : sys:Field [ sys:field_name "t2"^^xsd:string ]
+    instance Temp3Field : sys:Field [ sys:field_name "t3"^^xsd:string ]
+    instance AvgTempField : sys:Field [ sys:field_name "average_temperature"^^xsd:string ]
+    instance StatusField : sys:Field [ sys:field_name "status"^^xsd:string ]
+    instance HttpCodeField : sys:Field [ sys:field_name "http_code"^^xsd:string ]
+    instance PayloadField : sys:Field [ sys:field_name "payload"^^xsd:string ]
+    instance LatencyField : sys:Field [ sys:field_name "latency"^^xsd:string ]
+    instance ScoreField : sys:Field [ sys:field_name "score"^^xsd:string ]
+    instance AnomalyField : sys:Field [ sys:field_name "anomaly"^^xsd:string ]
+    instance SafetyField : sys:Field [ sys:field_name "safety"^^xsd:string ]
+    instance ViolationsField : sys:Field [ sys:field_name "violations"^^xsd:string ]
+    instance OverrideField : sys:Field [ sys:field_name "override"^^xsd:string ]
+
+    instance IncubatorTimeSeriesInputSchema : sys:Schema [
+      sys:hasField dt:TimeField
+      sys:hasField dt:TempTime1Field
+      sys:hasField dt:TempTime2Field
+      sys:hasField dt:TempTime3Field
+      sys:hasField dt:Temp1Field
+      sys:hasField dt:Temp2Field
+      sys:hasField dt:Temp3Field
+      sys:hasField dt:AvgTempField
+      sys:hasField dt:HeaterOnField
+      sys:hasField dt:FanOnField
+    ]
+
+    instance IncubatorActuatorCommandOutputSchema : sys:Schema [
+      sys:hasField dt:StatusField
+      sys:hasField dt:HttpCodeField
+      sys:hasField dt:PayloadField
+      sys:hasField dt:LatencyField
+    ]
+
+    instance IncubatorAnomalyDetectorOutputSchema : sys:Schema [
+      sys:hasField dt:AnomalyField
+      sys:hasField dt:ScoreField
+      sys:hasField dt:LatencyField
+      sys:hasField dt:DetailsField
+    ]
+
+    instance IncubatorSafetyMonitorOutputSchema : sys:Schema [
+      sys:hasField dt:SafetyField
+      sys:hasField dt:ViolationsField
+      sys:hasField dt:OverrideField
+      sys:hasField dt:LatencyField
+    ]
+
+    instance IncubatorFMUArtifact : sys:Artifact [
+        sys:id "incubator_fmu"^^xsd:string
+        sys:label "Incubator Telemetry Artifact"^^xsd:string
+        sys:desc "Python high-fidelity physics-based FMU for simulating incubator dynamics"^^xsd:string
+        sys:hasSchema dt:IncubatorTimeSeriesInputSchema
+        sys:hasQuality dt:HighFidelity
+        sys:hasQuality dt:BatchLatency
+        sys:suitableFor dt:ReconfigurationService
+        sys:suitableFor dt:IncubatorAnomalyDetectionService
+        sys:suitableFor dt:IncubatorSafetyMonitoringService
+    ]
+
+    instance IncubatorAnomalyDetectorArtifact : sys:Artifact [
+        sys:id "incubator_anomaly_detector"^^xsd:string
+        sys:label "Incubator Anomaly Detector"^^xsd:string
+        sys:desc "Multivariate anomaly detection over temperature streams using LSTM-based sequence modeling."^^xsd:string
+        sys:hasSchema dt:IncubatorTimeSeriesInputSchema
+        sys:hasSchema dt:IncubatorAnomalyDetectorOutputSchema
+        sys:hasQuality dt:MediumFidelity
+        sys:hasQuality dt:HighPrecision
+        sys:hasQuality dt:BatchLatency
+        sys:suitableFor dt:ReconfigurationService
+        sys:suitableFor dt:IncubatorAnomalyDetectionService
+        sys:suitableFor dt:IncubatorSafetyMonitoringService
+    ]
+
+    instance IncubatorSafetyMonitorArtifact : sys:Artifact [
+        sys:id "incubator_safety_monitor"^^xsd:string
+        sys:label "Incubator Safety Monitor"^^xsd:string
+        sys:desc "Rule-based safety checker enforcing temperature upper/lower safety bounds with immediate override capability."^^xsd:string
+        sys:hasSchema dt:IncubatorTimeSeriesInputSchema
+        sys:hasSchema dt:IncubatorSafetyMonitorOutputSchema
+        sys:hasQuality dt:SafetyCompliant
+        sys:hasQuality dt:LowFidelity
+        sys:hasQuality dt:HighPrecision
+        sys:hasQuality dt:BatchLatency
+        sys:suitableFor dt:ReconfigurationService
+        sys:suitableFor dt:IncubatorAnomalyDetectionService
+        sys:suitableFor dt:IncubatorSafetyMonitoringService
+    ]
+
+    instance IncubatorReconfigurationWorkflowArtifact : sys:Artifact [
+        sys:id "incubator_reconfiguration_workflow"^^xsd:string
+        sys:label "Incubator Reconfiguration Workflow"^^xsd:string
+        sys:desc "Composite workflow artifact coordinating anomaly detection, adaptive control, safety validation, and actuator command issuance."^^xsd:string
+        sys:hasSchema dt:IncubatorTimeSeriesInputSchema
+        sys:hasSchema dt:IncubatorAnomalyDetectorOutputSchema
+        sys:hasSchema dt:IncubatorSafetyMonitorOutputSchema
+        sys:hasSchema dt:IncubatorActuatorCommandOutputSchema
+        sys:hasQuality dt:SafetyCompliant
+        sys:hasQuality dt:MediumFidelity
+        sys:hasQuality dt:SoftRealTimeLatency
+        sys:suitableFor dt:ReconfigurationService
+    ]
+
+    instance IncubatorAdaptiveSetPointControllerArtifact : sys:Artifact [
+        sys:id "incubator_adaptive_setpoint_controller"^^xsd:string
+        sys:label "Adaptive Setpoint Controller"^^xsd:string
+        sys:desc "PID + rule-based adaptive controller that adjusts heater  setpoints based on deviation from environmental thresholds."^^xsd:string
+        sys:hasSchema dt:IncubatorTimeSeriesInputSchema
+        sys:hasSchema dt:IncubatorActuatorCommandOutputSchema
+        sys:hasQuality dt:LowFidelity
+        sys:hasQuality dt:SoftRealTimeLatency
+        sys:suitableFor dt:ReconfigurationService
+        sys:suitableFor dt:IncubatorSafetyMonitoringService
+    ]
+
+    instance IncubatorActuatorConnectorArtifact : sys:Artifact [
+        sys:id "incubator_actuator_connector"^^xsd:string
+        sys:label "Incubator Actuator Control Connector"^^xsd:string
+        sys:desc "Actuator interface connector for heater, and temperature control via REST API."^^xsd:string
+        sys:hasSchema dt:IncubatorActuatorCommandOutputSchema
+        sys:hasQuality dt:HardRealTimeLatency
+        sys:suitableFor dt:ReconfigurationService
+        sys:suitableFor dt:IncubatorSafetyMonitoringService
+    ]
+
+     instance IncubatorSensorFusionArtifact : sys:Artifact [
+        sys:id "incubator_sensor_fusion"^^xsd:string
+        sys:label "Sensor Fusion Connector"^^xsd:string
+        sys:desc "Data fusion connector that combines multiple telemetry data sources (e.g. sensor data, external data) into a unified input format for the DT services."^^xsd:string
+        sys:hasSchema dt:IncubatorActuatorCommandOutputSchema
+        sys:hasQuality dt:HighPrecision
+        sys:suitableFor dt:IncubatorAnomalyDetectionService
+        sys:suitableFor dt:IncubatorSafetyMonitoringService
+    ]
+
+    instance ReconfigurationService : sys:Service [
+        sys:label "Reconfiguration"^^xsd:string
+        sys:desc "Service that coordinates anomaly detection, adaptive control, safety validation, and actuator command issuance"^^xsd:string
+        sys:hasSchema dt:IncubatorTimeSeriesInputSchema
+        sys:hasSchema dt:IncubatorActuatorCommandOutputSchema
+        sys:hasSchema dt:IncubatorAnomalyDetectorOutputSchema
+        sys:hasSchema dt:IncubatorSafetyMonitorOutputSchema
+        sys:hasQuality dt:HighFidelity
+        sys:hasQuality dt:SoftRealTimeLatency
+        sys:hasQuality dt:SafetyCompliant
+    ]
+
+    instance IncubatorAnomalyDetectionService : sys:Service [
+        sys:label "Anomaly Detection"^^xsd:string
+        sys:desc "Service to detect anomalies in the incubator data."^^xsd:string
+        sys:hasSchema dt:IncubatorTimeSeriesInputSchema
+        sys:hasSchema dt:IncubatorAnomalyDetectorOutputSchema
+        sys:hasQuality dt:HighPrecision
+        sys:hasQuality dt:BatchLatency
+    ]
+
+    instance IncubatorSafetyMonitoringService : sys:Service [
+        sys:label "Safety Monitoring"^^xsd:string
+        sys:desc "Service to monitor safety parameters."^^xsd:string
+        sys:hasSchema dt:IncubatorTimeSeriesInputSchema
+        sys:hasSchema dt:IncubatorSafetyMonitorOutputSchema
+        sys:hasQuality dt:HighPrecision
+        sys:hasQuality dt:HardRealTimeLatency
+    ]
+}

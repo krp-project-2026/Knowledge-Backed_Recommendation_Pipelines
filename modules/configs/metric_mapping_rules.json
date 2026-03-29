@@ -1,0 +1,114 @@
+{
+  "HighPrecision": {
+    "metrics": {
+      "precision": {
+        "target": 0.85,
+        "tolerance": 0.05
+      }
+    },
+    "tradeoffs": [
+      "Higher precision may increase compute cost",
+      "Higher precision may reduce recall by making the model more conservative",
+      "Higher precision may increase model complexity and tuning effort"
+    ]
+  },
+  "HighRecall": {
+    "metrics": {
+      "recall": {
+        "target": 0.85,
+        "tolerance": 0.05
+      }
+    },
+    "tradeoffs": [
+      "Higher recall may increase false positives and reduce precision",
+      "Higher recall may require lower decision thresholds, triggering more unnecessary actions"
+    ]
+  },
+  "HardRealTimeLatency": {
+    "metrics": {
+      "latency": {
+        "target": 90,
+        "tolerance": 10
+      }
+    },
+    "tradeoffs": [
+      "Hard real-time latency may require simpler models or reduced feature sets",
+      "Hard real-time latency can limit achievable fidelity or predictive accuracy"
+    ]
+  },
+  "SoftRealTimeLatency": {
+    "metrics": {
+      "latency": {
+        "target": 300,
+        "tolerance": 60
+      }
+    },
+    "tradeoffs": [
+      "Lower latency may reduce achievable model fidelity",
+      "Soft real-time latency can limit the use of computationally intensive validation steps"
+    ]
+  },
+  "BatchLatency": {
+    "metrics": {
+      "latency": {
+        "target": 3600,
+        "tolerance": 1800
+      }
+    },
+    "tradeoffs": [
+      "Batch execution improves fidelity at the cost of responsiveness",
+      "Batch latency reduces suitability for time-critical monitoring or control tasks",
+      "Batch processing may delay anomaly detection or corrective action"
+    ]
+  },
+  "HighFidelity": {
+    "metrics": {
+      "fidelity": {
+        "target": 0.85,
+        "tolerance": 0.05
+      }
+    },
+    "tradeoffs": [
+      "High-fidelity models typically incur higher compute cost",
+      "High fidelity may conflict with hard or soft real-time latency requirements",
+      "High fidelity models often require more detailed calibration and domain knowledge"
+    ]
+  },
+  "MediumFidelity": {
+    "metrics": {
+      "fidelity": {
+        "target": 0.7,
+        "tolerance": 0.05
+      }
+    },
+    "tradeoffs": [
+      "Medium fidelity balances realism and performance but may miss edge-case behaviors",
+      "Medium fidelity may be sufficient for monitoring but insufficient for high-risk control decisions",
+      "Medium fidelity reduces computational cost compared to high-fidelity models"
+    ]
+  },
+  "LowFidelity": {
+    "metrics": {
+      "fidelity": {
+        "target": 0.4,
+        "tolerance": 0.05
+      }
+    },
+    "tradeoffs": [
+      "Low fidelity may miss complex system behaviors or rare failure modes",
+      "Low fidelity improves runtime efficiency and scalability"
+    ]
+  },
+  "SafetyCompliant": {
+    "metrics": {
+      "safety_violation": {
+        "target": 0,
+        "tolerance": 0
+      }
+    },
+    "tradeoffs": [
+      "Strict safety compliance may reduce operational flexibility",
+      "Strict safety constraints can require conservative control strategies and slower responses"
+    ]
+  }
+}

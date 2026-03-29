@@ -1,0 +1,301 @@
+[
+  {
+    "id": "incubator_fmu",
+    "title": "Incubator FMU",
+    "type": "fmu",
+    "description": "Python high-fidelity physics-based FMU for simulating incubator dynamics (t1, t2, t3, fan, heater).",
+    "qualities": {
+      "fidelity": "high",
+      "latency": "batch"
+    },
+    "run_info": {
+      "format": "py",
+      "runtime": "python",
+      "models": [
+        "incubator_fmu.py"
+      ],
+      "source": "telemetry_train.csv"
+    },
+    "metrics": {},
+    "schemas": [
+      "IncubatorTimeSeriesInputSchema"
+    ],
+    "suitable_for": [
+      "AnomalyDetectionService",
+      "IncubatorSafetyMonitoringService"
+    ]
+  },
+  {
+    "id": "incubator_reconfiguration_workflow",
+    "title": "Incubator Reconfiguration Workflow",
+    "type": "workflow",
+    "description": "Composite workflow artifact coordinating anomaly detection, adaptive control, safety validation, and actuator command issuance.",
+    "qualities": {
+      "fidelity": "high",
+      "latency": "soft_real_time",
+      "safety_compliant": "required"
+    },
+    "run_info": {
+      "format": "workflow_specification",
+      "runtime": "python",
+      "models": [
+        "incubator_reconfiguration_workflow.py",
+        "incubator_anomaly_detector.py",
+        "incubator_adaptive_setpoint_controller.py",
+        "incubator_safety_monitor.py",
+        "incubator_actuator_connector.py"
+      ],
+      "steps": [
+        {
+          "order": 1,
+          "artifact": "incubator_anomaly_detector"
+        },
+        {
+          "order": 2,
+          "artifact": "incubator_safety_monitor"
+        },
+        {
+          "order": 3,
+          "artifact": "incubator_adaptive_setpoint_controller"
+        },
+        {
+          "order": 4,
+          "artifact": "incubator_actuator_connector"
+        }
+      ]
+    },
+    "metrics": {
+      "latency": 300,
+      "safety_compliance": true
+    },
+    "schemas": [
+      "IncubatorTimeSeriesInputSchema",
+      "IncubatorAnomalyDetectorOutputSchema",
+      "IncubatorSafetyMonitorOutputSchema",
+      "IncubatorActuatorCommandOutputSchema"
+    ],
+    "suitable_for": [
+      "ReconfigurationService"
+    ]
+  },
+  {
+    "id": "incubator_anomaly_detector",
+    "title": "Incubator Anomaly Detector",
+    "type": "ml",
+    "description": "Multivariate anomaly detection over temperature streams using LSTM-based sequence modeling.",
+    "qualities": {
+      "precision": "high",
+      "latency": "batch",
+      "fidelity": "medium"
+    },
+    "run_info": {
+      "format": "joblib",
+      "runtime": "python",
+      "models": [
+        "incubator_anomaly_detector.py"
+      ]
+    },
+    "metrics": {
+      "precision": 0.87,
+      "recall": 0.82,
+      "f1": 0.84,
+      "latency": 22
+    },
+    "schemas": [
+      "IncubatorTimeSeriesInputSchema",
+      "IncubatorAnomalyDetectorOutputSchema"
+    ],
+    "suitable_for": [
+      "ReconfigurationService",
+      "IncubatorAnomalyDetectionService",
+      "IncubatorSafetyMonitoringService"
+    ]
+  },
+  {
+    "id": "incubator_safety_monitor",
+    "title": "Incubator Safety Constraint Monitor",
+    "type": "physics",
+    "description": "Rule-based safety checker enforcing temperature upper/lower safety bounds with immediate override capability.",
+    "qualities": {
+      "precision": "high",
+      "latency": "soft_real_time",
+      "fidelity": "medium",
+      "safety_compliant": "required"
+    },
+    "run_info": {
+      "format": "py",
+      "runtime": "python",
+      "models": [
+        "incubator_safety_monitor.py"
+      ]
+    },
+    "metrics": {
+      "latency": 300,
+      "safety_compliance": true
+    },
+    "schemas": [
+      "IncubatorTimeSeriesInputSchema",
+      "IncubatorSafetyMonitorOutputSchema"
+    ],
+    "suitable_for": [
+      "ReconfigurationService",
+      "IncubatorSafetyMonitoringService"
+    ]
+  },
+  {
+    "id": "incubator_adaptive_setpoint_controller",
+    "title": "Adaptive Setpoint Controller",
+    "type": "control",
+    "description": "PID + rule-based adaptive controller that adjusts heater  setpoints based on deviation from environmental thresholds.",
+    "qualities": {
+      "fidelity": "medium",
+      "latency": "soft_real_time"
+    },
+    "run_info": {
+      "format": "py",
+      "runtime": "python",
+      "models": [
+        "incubator_adaptive_setpoint_controller.py"
+      ]
+    },
+    "metrics": {
+      "latency": 300
+    },
+    "schemas": [
+      "IncubatorControlDecisionInputSchema",
+      "IncubatorActuatorCommandOutputSchema"
+    ],
+    "suitable_for": [
+      "ReconfigurationService",
+      "IncubatorSafetyMonitoringService"
+    ]
+  },
+  {
+    "id": "rabbitmq_orchestrator",
+    "title": "RabbitMQ Container Orchestrator Connector",
+    "type": "connector",
+    "description": "RabbitMQ connector container orchestrator that ingests telemetry data from RabbitMQ queues and feeds it into the DT for processing.",
+    "qualities": {
+      "fidelity": "high"
+    },
+    "run_info": {
+      "format": "py",
+      "runtime": "python",
+      "models": [
+        "orchestrator.py"
+      ]
+    },
+    "suitable_for": [
+      "IncubatorAnomalyDetectionService",
+      "IncubatorSafetyMonitoringService",
+      "ReconfigurationService"
+    ]
+  },
+  {
+    "id": "container_orchestrator",
+    "title": "RabbitMQ Container Orchestrator Connector",
+    "type": "connector",
+    "description": "RabbitMQ connector container orchestrator that ingests telemetry data from RabbitMQ queues and feeds it into the DT for processing.",
+    "qualities": {
+      "fidelity": "high"
+    },
+    "run_info": {
+      "format": "py",
+      "runtime": "python",
+      "models": [
+        "orchestrator.py"
+      ]
+    },
+    "suitable_for": [
+      "IncubatorAnomalyDetectionService",
+      "IncubatorSafetyMonitoringService",
+      "ReconfigurationService"
+    ]
+  },
+  {
+    "id": "incubator_actuator_connector",
+    "title": "Incubator Actuator Control Connector",
+    "type": "connector",
+    "description": "Actuator interface connector for heater, and temperature control via REST API.",
+    "qualities": {
+      "latency": "hard_real_time"
+    },
+    "run_info": {
+      "format": "py",
+      "runtime": "python",
+      "models": [
+        "incubator_actuator_connector.py"
+      ]
+    },
+    "metrics": {
+      "latency": 8
+    },
+    "schemas": [
+      "IncubatorActuatorCommandOutputSchema"
+    ],
+    "suitable_for": [
+      "ReconfigurationService",
+      "IncubatorSafetyMonitoringService"
+    ]
+  },
+  {
+    "id": "incubator_data_adapter",
+    "title": "Data Adapter Connector",
+    "type": "connector",
+    "description": "Data adapter connector that transforms raw telemetry data into the required input schema format for the DT services.",
+    "qualities": {
+      "fidelity": "high"
+    },
+    "run_info": {
+      "format": "py",
+      "runtime": "python",
+      "models": [
+        "data_adapter.py"
+      ]
+    },
+    "suitable_for": [
+      "ReconfigurationService"
+    ]
+  },
+  {
+    "id": "incubator_sensor_fusion",
+    "title": "Sensor Fusion Connector",
+    "type": "connector",
+    "description": "Data fusion connector that combines multiple telemetry data sources (e.g. sensor data, external data) into a unified input format for the DT services.",
+    "qualities": {
+      "fidelity": "high"
+    },
+    "run_info": {
+      "format": "py",
+      "runtime": "python",
+      "models": [
+        "incubator_sensor_fusion.py"
+      ]
+    },
+    "suitable_for": [
+      "IncubatorAnomalyDetectionService",
+      "IncubatorSafetyMonitoringService"
+    ]
+  },
+  {
+    "id": "incubator_influxdb_container_orchestrator",
+    "title": "InfluxDB Container Orchestrator Connector",
+    "type": "connector",
+    "description": "InfluxDB connector container orchestrator that ingests telemetry data from InfluxDB queues and feeds it into the DT for processing.",
+    "qualities": {
+      "fidelity": "high"
+    },
+    "run_info": {
+      "format": "py",
+      "runtime": "python",
+      "models": [
+        "incubator_influxdb_orchestrator.py"
+      ]
+    },
+    "suitable_for": [
+      "IncubatorAnomalyDetectionService",
+      "IncubatorSafetyMonitoringService",
+      "ReconfigurationService"
+    ]
+  }
+]

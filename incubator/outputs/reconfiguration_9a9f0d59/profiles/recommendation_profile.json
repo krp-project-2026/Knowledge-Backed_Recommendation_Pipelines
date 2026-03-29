@@ -1,0 +1,110 @@
+{
+  "top-5": [
+    {
+      "artifact_id": "incubator_reconfiguration_workflow",
+      "title": "Incubator Reconfiguration Workflow",
+      "constraints_satisfied": true,
+      "score": 0.84,
+      "features": {
+        "fidelity": 1,
+        "latency": 1,
+        "schema": 0.8,
+        "embedding": 0.0
+      },
+      "rationale": "matches fidelity requirements; meets latency constraints"
+    },
+    {
+      "artifact_id": "incubator_safety_monitor",
+      "title": "Incubator Safety Constraint Monitor",
+      "constraints_satisfied": false,
+      "score": 0.78,
+      "features": {
+        "fidelity": 0.75,
+        "latency": 1,
+        "schema": 0.8,
+        "embedding": 0.18
+      },
+      "rationale": "meets latency constraints"
+    },
+    {
+      "artifact_id": "incubator_adaptive_setpoint_controller",
+      "title": "Adaptive Setpoint Controller",
+      "constraints_satisfied": false,
+      "score": 0.78,
+      "features": {
+        "fidelity": 0.75,
+        "latency": 1,
+        "schema": 0.8,
+        "embedding": 0.15
+      },
+      "rationale": "meets latency constraints"
+    },
+    {
+      "artifact_id": "incubator_actuator_connector",
+      "title": "Incubator Actuator Control Connector",
+      "constraints_satisfied": false,
+      "score": 0.69,
+      "features": {
+        "fidelity": 0.5,
+        "latency": 1,
+        "schema": 0.8,
+        "embedding": 0.0
+      },
+      "rationale": "meets latency constraints"
+    },
+    {
+      "artifact_id": "incubator_data_adapter",
+      "title": "Data Adapter Connector",
+      "constraints_satisfied": true,
+      "score": 0.68,
+      "features": {
+        "fidelity": 1,
+        "latency": 0.4,
+        "schema": 0.8,
+        "embedding": 0.22
+      },
+      "rationale": "matches fidelity requirements"
+    }
+  ],
+  "top-1": [
+    {
+      "artifact_id": "incubator_reconfiguration_workflow",
+      "title": "Incubator Reconfiguration Workflow",
+      "constraints_satisfied": true,
+      "score": 0.84,
+      "features": {
+        "fidelity": 1,
+        "latency": 1,
+        "schema": 0.8,
+        "embedding": 0.0
+      },
+      "rationale": "matches fidelity requirements; meets latency constraints"
+    },
+    {
+      "artifact_id": "rabbitmq_orchestrator",
+      "title": "RabbitMQ Container Orchestrator Connector",
+      "score": 0.66,
+      "constraints_satisfied": true,
+      "features": {
+        "fidelity": 1,
+        "latency": 0.4,
+        "schema": 0.8,
+        "embedding": 0.0
+      },
+      "rationale": "matches fidelity requirements"
+    },
+    {
+      "artifact_id": "incubator_fmu",
+      "title": "Incubator FMU",
+      "score": 0.54,
+      "constraints_satisfied": false,
+      "features": {
+        "fidelity": 1,
+        "latency": 0.0,
+        "schema": 0.8,
+        "embedding": 0.0
+      },
+      "rationale": "matches fidelity requirements"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+scipy
+numpy
+pandas
+scikit-learn==1.5.1
+joblib
+pika
+pyhocon
+docker
+sparqlwrapper
+fastapi
+uvicorn
+pydantic
+python-dateutil
+paho-mqtt
+influxdb-client

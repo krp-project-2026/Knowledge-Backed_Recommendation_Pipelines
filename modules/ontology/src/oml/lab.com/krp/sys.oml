@@ -1,0 +1,26 @@
+vocabulary <http://lab.com/krp/sys#> as sys {
+    extends <http://www.w3.org/2001/XMLSchema#> as xsd
+
+    // Concepts
+    concept Component
+    concept Quality
+    concept Metric
+    concept Schema
+    concept Field
+    concept Service < Component
+    concept Artifact < Component
+    concept CompositeArtifact < Artifact
+
+    // Scalar properties
+    scalar property id [ domain Component range xsd:string functional ]
+    scalar property label [ domain Component range xsd:string functional ]
+    scalar property desc [ domain Component range xsd:string functional ]
+    scalar property field_name [ domain Field range xsd:string functional ]
+
+    // Relations
+    relation entity HasQuality [ from Quality to Component forward hasQuality reverse qualityOf ]
+    relation entity HasMetric [ from Metric to Component forward hasMetric reverse metricOf ]
+    relation entity RequiresSchema [ from Component to Schema forward hasSchema reverse schemaOf ]
+    relation entity RequiresField [ from Schema to Field forward hasField reverse fieldOf ]
+    relation entity SuitableForService [ from Artifact to Service forward suitableFor reverse suitableComponentOf ]
+}

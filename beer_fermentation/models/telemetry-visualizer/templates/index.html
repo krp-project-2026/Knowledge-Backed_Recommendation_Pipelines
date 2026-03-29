@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Brewing Telemetry Trends</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; overflow: hidden; }
+    .chart-card { height: 400px; }          /* NEW: fixed height */
+    .chart-wrap { height: 400px; position: relative; }
+    canvas { width: 100% !important; height: 100% !important; }  /* NEW: fill parent */
+    .kpi { display:flex; gap:12px; flex-wrap:wrap; }
+    .kpi div { padding:8px 10px; border:1px solid #eee; border-radius:8px; }
+    .small { color:#666; font-size: 12px; }
+  </style>
+</head>
+<body>
+<h2>Brewing Fermentation Telemetry Trends</h2>
+<div class="card">
+  <div class="kpi" id="kpi"></div>
+  <div class="small" id="status">Loading…</div>
+</div>
+
+<div class="grid">
+
+  <div class="card chart-card">
+    <h3>Temperature (°C)</h3>
+    <div class="chart-wrap">
+      <canvas id="cTemp"></canvas>
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <h3>Specific Gravity (SG)</h3>
+    <div class="chart-wrap">
+      <canvas id="cSg"></canvas>
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <h3>pH</h3>
+    <div class="chart-wrap">
+      <canvas id="cPh"></canvas>
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <h3>Dissolved O₂ (mg/L)</h3>
+    <div class="chart-wrap">
+      <canvas id="cO2"></canvas>
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <h3>Conductivity (µS/cm)</h3>
+    <div class="chart-wrap">
+      <canvas id="cCond"></canvas>
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <h3>Pressure (bar)</h3>
+    <div class="chart-wrap">
+      <canvas id="cPress"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+services:
+  visualizer:
+    build: .
+    ports:
+      - "8080:8080"
+    networks:
+      - shared_network
+    environment:
+      RABBIT_HOST: "rabbitmq"
+      RABBIT_PORT: "5672"
+      RABBIT_USER: "krp_user"
+      RABBIT_PASS: "krp_password"
+      RABBIT_VHOST: "/"
+      RABBIT_EXCHANGE_NAME: "KRP_AMQP"
+      RABBIT_EXCHANGE_TYPE: "topic"
+      RABBIT_READ_QUEUE: "pt.visualizer.input"
+      MAX_POINTS: "1000"
+      PREFETCH: "50"
+
+networks:
+  shared_network:
+    external: true
+    name: shared_krp_network

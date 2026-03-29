@@ -1,0 +1,110 @@
+{
+  "top-5": [
+    {
+      "artifact_id": "fermentation_yield_predictor",
+      "title": "Growth Rate Yield Predictor",
+      "constraints_satisfied": true,
+      "score": 0.84,
+      "features": {
+        "fidelity": 1,
+        "latency": 1,
+        "schema": 0.8,
+        "embedding": 0.05
+      },
+      "rationale": "matches fidelity requirements; meets latency constraints"
+    },
+    {
+      "artifact_id": "fermentation_phase_classifier",
+      "title": "Fermentation Phase Classifier",
+      "constraints_satisfied": false,
+      "score": 0.79,
+      "features": {
+        "fidelity": 0.75,
+        "latency": 1,
+        "schema": 0.8,
+        "embedding": 0.21
+      },
+      "rationale": "meets latency constraints"
+    },
+    {
+      "artifact_id": "container_orchestrator",
+      "title": "RabbitMQ Container Orchestrator Connector",
+      "constraints_satisfied": true,
+      "score": 0.7,
+      "features": {
+        "fidelity": 1,
+        "latency": 0.4,
+        "schema": 0.8,
+        "embedding": 0.42
+      },
+      "rationale": "matches fidelity requirements"
+    },
+    {
+      "artifact_id": "fermentation_data_adapter",
+      "title": "Data Adapter Connector",
+      "constraints_satisfied": true,
+      "score": 0.67,
+      "features": {
+        "fidelity": 1,
+        "latency": 0.4,
+        "schema": 0.8,
+        "embedding": 0.1
+      },
+      "rationale": "matches fidelity requirements"
+    },
+    {
+      "artifact_id": "fermentation_data_fusion",
+      "title": "Data Fusion",
+      "constraints_satisfied": true,
+      "score": 0.66,
+      "features": {
+        "fidelity": 1,
+        "latency": 0.4,
+        "schema": 0.8,
+        "embedding": 0.0
+      },
+      "rationale": "matches fidelity requirements"
+    }
+  ],
+  "top-1": [
+    {
+      "artifact_id": "fermentation_yield_predictor",
+      "title": "Growth Rate Yield Predictor",
+      "constraints_satisfied": true,
+      "score": 0.84,
+      "features": {
+        "fidelity": 1,
+        "latency": 1,
+        "schema": 0.8,
+        "embedding": 0.05
+      },
+      "rationale": "matches fidelity requirements; meets latency constraints"
+    },
+    {
+      "artifact_id": "container_orchestrator",
+      "title": "RabbitMQ Container Orchestrator Connector",
+      "score": 0.668,
+      "constraints_satisfied": true,
+      "features": {
+        "fidelity": 1,
+        "latency": 0.4,
+        "schema": 0.8,
+        "embedding": 0.08
+      },
+      "rationale": "matches fidelity requirements"
+    },
+    {
+      "artifact_id": "fermentation_fmu",
+      "title": "Beer Fermentation FMU",
+      "score": 0.585,
+      "constraints_satisfied": false,
+      "features": {
+        "fidelity": 1,
+        "latency": 0.0,
+        "schema": 0.8,
+        "embedding": 0.45
+      },
+      "rationale": "matches fidelity requirements"
+    }
+  ]
+}

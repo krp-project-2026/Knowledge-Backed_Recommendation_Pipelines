@@ -1,0 +1,10 @@
+joblib==1.5.3
+numpy
+scikit-learn==1.5.1
+pyhocon
+pika
+docker
+pandas==2.3.3
+flask==3.0.3
+paho-mqtt
+influxdb-client

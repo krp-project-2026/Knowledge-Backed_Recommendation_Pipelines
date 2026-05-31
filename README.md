@@ -1,8 +1,8 @@
 # Knowledge-Based_Recommendation_Pipeline
 
-This repository contains the code and resources necessary to replicate the experiments and results presented in the paper _"From Service Specifications to Executable Digital Twin Prototypes: A Knowledge-Backed Recommendation Pipeline"_.
+This repository contains the code and resources necessary to replicate the experiments and results presented in the paper _"Towards Digital Twin Service Engineering as Model-Driven Refinement: From Service Intent to Executable Prototypes"_.
 
-The goal of this work is to develop a recommendation pipeline that leverages knowledge graphs to enhance digital twin engineering processes.
+The goal of this work is to develop a recommendation pipeline that leverages ontology/knowledge graphs, quality-to-metric formalization and artifact recommendation to engineer digital twins.
 
 ## Quick Overview
 
@@ -146,8 +146,8 @@ This repository is shared under the MIT License. See [`LICENSE`]() for details.
 ## Citation
 To cite this work use:
 ```bibtex
-    @article{Author2026TowardsKRP,
-      title={From Service Specifications to Executable Digital Twin Prototypes: A Knowledge-Backed Recommendation Pipeline},
+    @article{Author2026Towards,
+      title={Towards Digital Twin Service Engineering as Model-Driven Refinement: From Service Intent to Executable Prototypes},
       author={Author Name},
       year={2026},
       abstract = {}
